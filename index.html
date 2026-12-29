@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="color-scheme" content="dark">
+  <title>eivorchen — Selected work</title>
+  <meta name="description" content="Personal website of eivorchen. Explore browser games, a mountain guide and tools for live events, with demos and source code.">
+  <link rel="canonical" href="https://eivorchen.github.io/">
+  <meta property="og:title" content="eivorchen — Selected work">
+  <meta property="og:description" content="Small tools and games for the web.">
+  <meta property="og:url" content="https://eivorchen.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://eivorchen.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="eivorchen on dark graphite planes">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" crossorigin href="assets/type/latin.woff2" type="font/woff2">
+  <link rel="preload" href="assets/graphite.webp" as="image">
+  <link rel="stylesheet" href="assets/type/font.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">Skip to projects</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4.5 15.5 15 5M5.5 5H15v9.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></symbol>
+  </svg>
+  <main>
+    <header class="opening">
+      <div class="planes" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a href="#top" class="brand" aria-label="eivorchen home" rel="home">
+            <svg viewBox="0 0 35 22" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 21 15 1h4L4 21zm7.5 0 15-20h4l-15 20zm7.5 0L30 1h4L19 21z"/></svg>
+          </a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a class="link" href="https://github.com/eivorchen">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </nav>
+        <div class="intro">
+          <h1>eivorchen</h1>
+          <p>I build small tools and games for the web.</p>
+        </div>
+        <a href="#work" class="ts-button" aria-label="Scroll to selected work"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </header>
+    <div class="wrap">
+      <section id="work" aria-labelledby="collection">
+        <div class="heading">
+          <h2 id="collection">Selected work</h2>
+          <button id="toggle" aria-controls="projects" aria-expanded="false" hidden>All projects <span>(6)</span></button>
+        </div>
+        <div id="projects">
+          <article id="shanxing">
+            <a class="project" href="https://eivorchen.github.io/shanxing/">
+              <div class="frame"><img src="assets/thumb-shanxing.webp" alt="" width="480" height="240"></div>
+              <div class="summary">
+                <h3>Mountain Guide</h3>
+                <p>Find park notices and booking links.</p>
+              </div>
+              <span class="kind">Hiking guide</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description">
+              <p>Look up a mountain, check whether the park is open and find the reservation page before setting out. Mountain Guide brings these details together in a layout designed for phones.</p>
+              <div class="actions">
+                <a class="link" href="https://eivorchen.github.io/shanxing/">Live demo (Chinese) <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a class="link" href="https://github.com/eivorchen/shanxing">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article id="b03">
+            <a class="project" href="https://eivorchen.github.io/b03/">
+              <div class="frame"><img src="assets/thumb-b03.webp" alt="" width="480" height="240"></div>
+              <div class="summary">
+                <h3>Signal Hunt</h3>
+                <p>Pinpoint a signal source on a map.</p>
+              </div>
+              <span class="kind">Puzzle game</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description">
+              <p>Pick a point on the map, take a reading and decide where to measure next. You have a limited number of attempts to locate the source. The second level adds a barrier that changes how the signal travels.</p>
+              <div class="actions">
+                <a class="link" href="https://eivorchen.github.io/b03/">Live demo (Chinese) <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a class="link" href="https://github.com/eivorchen/b03">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article id="he41-vote">
+            <a class="project" href="https://github.com/eivorchen/he41-vote">
+              <div class="frame"><img src="assets/thumb-he41-vote.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Live Polls</h3>
+                <p>Run two polls with one QR code.</p>
+              </div>
+              <span class="kind">Voting tool</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description">
+              <p>Participants scan a single code to join both rounds on their phones. The host can open either poll, watch the response count and export the results separately after voting closes.</p>
+              <div class="actions">
+                <a class="link" href="https://github.com/eivorchen/he41-vote">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article id="nuclear-culture-quiz" class="archive">
+            <a class="project" href="https://eivorchen.github.io/nuclear-culture-quiz/">
+              <div class="frame"><img src="assets/thumb-nuclear-culture-quiz.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Nuclear Energy Quiz</h3>
+                <p>Test your knowledge with ten questions.</p>
+              </div>
+              <span class="kind">Quiz</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description">
+              <p>A short quiz made for a nuclear energy festival. Each session draws ten questions at random. The quiz runs in the browser and can also be opened offline from a local copy.</p>
+              <div class="actions">
+                <a class="link" href="https://eivorchen.github.io/nuclear-culture-quiz/">Live demo (Chinese) <svg aria-hidden="true"><use href="#out"/></svg></a>
+                <a class="link" href="https://github.com/eivorchen/nuclear-culture-quiz">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article id="he41-collection" class="archive">
+            <a class="project" href="https://github.com/eivorchen/he41-collection">
+              <div class="frame"><img src="assets/thumb-he41-collection.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Class Activities</h3>
+                <p>Collect activity and award records in one form.</p>
+              </div>
+              <span class="kind">Classroom tool</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description">
+              <p>Classmates use a single form to report events they attended and awards they received. The form keeps both kinds of records together for the class organizer.</p>
+              <div class="actions">
+                <a class="link" href="https://github.com/eivorchen/he41-collection">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article id="nuclear-festival-prizes" class="archive">
+            <a class="project" href="https://github.com/eivorchen/nuclear-festival-prizes">
+              <div class="frame"><img src="assets/thumb-nuclear-festival-prizes.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Festival Prizes</h3>
+                <p>Coordinate prize pickup after a festival.</p>
+              </div>
+              <span class="kind">Event registration</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description">
+              <p>Prize winners at a nuclear energy festival used this page to register for pickup. Registration is now closed.</p>
+              <div class="actions">
+                <a class="link" href="https://github.com/eivorchen/nuclear-festival-prizes">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div>
+          <p>I&rsquo;m eivorchen. This is where I share the things I make for the web, from a pocket guide for hikers to a game about tracking down a hidden signal.</p>
+          <a href="https://github.com/eivorchen?tab=repositories" class="link">All repositories <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </section>
+      <footer>
+        <span>© eivorchen</span>
+        <a class="link" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="detail-name">
+    <div class="inside">
+      <button class="close" type="button" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
+      <div class="art"><img alt="" width="1200" height="600"></div>
+      <div class="caption" aria-live="polite">
+        <h2 id="detail-name"></h2>
+        <div class="info"></div>
+      </div>
+      <div class="paging">
+        <button class="previous" aria-label="Previous project"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Previous</span></button>
+        <span class="position"></span>
+        <button class="next" aria-label="Next project"><span>Next</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
