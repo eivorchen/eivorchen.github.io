@@ -16,6 +16,7 @@ let opener;
 function setCollection(all) {
   articles.forEach(article => {
     article.hidden = !all && article.classList.contains('archive');
+    if (all) article.querySelector('img').loading = 'eager';
   });
   active = articles.filter(article => !article.hidden);
   toggle.setAttribute('aria-expanded', String(all));
@@ -43,12 +44,35 @@ function displayProject(next) {
   }
 }
 
+function linkedWork() {
+  const target = document.getElementById(location.hash.slice(1));
+  return target?.closest('article');
+}
+
+function followProjectLink() {
+  const project = linkedWork();
+  if (!project) return;
+  if (project.hidden) setCollection(true);
+  project.scrollIntoView({block:'center'});
+  if (location.hash.endsWith('-info')) {
+    opener = project.querySelector('.project');
+    displayProject(active.indexOf(project));
+    if (!modal.open) modal.showModal();
+  }
+}
+
 if (typeof modal.showModal === 'function') {
-  setCollection(articles.some(article => '#' + article.id === location.hash));
+  setCollection(Boolean(linkedWork()?.classList.contains('archive')));
   toggle.hidden = false;
   toggle.addEventListener('click', () => setCollection(toggle.getAttribute('aria-expanded') !== 'true'));
 
   for (const item of articles) {
+    if (item.classList.contains('private')) {
+      const lock = item.querySelector('.privacy svg').cloneNode(true);
+      const kind = item.querySelector('.kind');
+      kind.prepend(lock);
+      kind.title = 'Private project';
+    }
     item.querySelector('.description').hidden = true;
     const link = item.querySelector('.project');
     link.setAttribute('aria-haspopup', 'dialog');
@@ -73,11 +97,6 @@ if (typeof modal.showModal === 'function') {
       displayProject(index + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
-  window.addEventListener('hashchange', () => {
-    const match = articles.find(article => '#' + article.id === location.hash);
-    if (match?.hidden) {
-      setCollection(true);
-      match.scrollIntoView();
-    }
-  });
+  window.addEventListener('hashchange', followProjectLink);
+  followProjectLink();
 }

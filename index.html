@@ -5,25 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101113">
   <meta name="color-scheme" content="dark">
-  <title>eivorchen — Selected work</title>
-  <meta name="description" content="Personal website of eivorchen. Explore browser games, a mountain guide and tools for live events, with demos and source code.">
+  <title>eivorchen — Engineering &amp; selected work</title>
+  <meta name="description" content="Nuclear Engineering and Nuclear Technology at Tsinghua University. Selected work by eivorchen in reactor modeling, embedded systems, web tools and visual design.">
   <link rel="canonical" href="https://eivorchen.github.io/">
   <meta property="og:title" content="eivorchen — Selected work">
-  <meta property="og:description" content="Small tools and games for the web.">
+  <meta property="og:description" content="Nuclear Engineering and Nuclear Technology at Tsinghua University. Engineering, software and visual design.">
   <meta property="og:url" content="https://eivorchen.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eivorchen.github.io/assets/share.jpg">
-  <meta property="og:image:alt" content="eivorchen on dark graphite planes">
+  <meta property="og:image:alt" content="eivorchen and a line drawing of a high-temperature gas-cooled reactor">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" crossorigin href="assets/type/latin.woff2" type="font/woff2">
   <link rel="preload" href="assets/graphite.webp" as="image">
   <link rel="stylesheet" href="assets/type/font.css">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script src="reactor.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#work">Skip to projects</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lock" viewBox="0 0 20 20"><rect x="4" y="8.5" width="12" height="9" rx="1.7"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2M10 12.5V14"/></symbol>
     <symbol id="out" viewBox="0 0 20 20"><path d="M4.5 15.5 15 5M5.5 5H15v9.5"/></symbol>
     <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="plus" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></symbol>
@@ -42,8 +44,21 @@
         </nav>
         <div class="intro">
           <h1>eivorchen</h1>
-          <p>I build small tools and games for the web.</p>
+          <p>Nuclear Engineering and Nuclear Technology</p>
+          <p>Tsinghua University</p>
         </div>
+        <figure class="reactor">
+          <div class="model">
+            <img class="still" src="assets/reactor.png" width="1100" height="840" alt="Cutaway of a pebble-bed reactor connected to a steam generator.">
+            <canvas hidden role="img" aria-label="Illustrative cutaway of a high-temperature gas-cooled reactor. Moving lights trace circulation between the pebble bed on the left and the steam generator on the right."></canvas>
+          </div>
+          <figcaption>
+            <span>High-temperature gas-cooled reactor</span>
+            <button class="playback" hidden aria-label="Pause animation" title="Pause animation">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause-bars" d="M5.5 3.5v9m5-9v9"/><path class="play-triangle" d="M5 3.5 12 8l-7 4.5z"/></svg>
+            </button>
+          </figcaption>
+        </figure>
         <a href="#work" class="ts-button" aria-label="Scroll to selected work"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </header>
@@ -51,9 +66,24 @@
       <section id="work" aria-labelledby="collection">
         <div class="heading">
           <h2 id="collection">Selected work</h2>
-          <button id="toggle" aria-controls="projects" aria-expanded="false" hidden>All projects <span>(6)</span></button>
+          <button id="toggle" aria-controls="projects" aria-expanded="false" hidden>All projects <span>(12)</span></button>
         </div>
         <div id="projects">
+          <article id="ehtr" class="private">
+            <a class="project" href="#ehtr-info">
+              <div class="frame"><img src="assets/thumb-ehtr.webp" alt="" width="480" height="240"></div>
+              <div class="summary">
+                <h3>eHTR</h3>
+                <p>Study how two reactor modules share a turbine.</p>
+              </div>
+              <span class="kind">Reactor modeling</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description" id="ehtr-info">
+              <p>A study of the HTR-PM plant, where two high-temperature gas-cooled reactor modules share one turbine. I use computer models to explore how changes in one module affect the coupled system.</p>
+              <span class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Private project</span>
+            </div>
+          </article>
           <article id="shanxing">
             <a class="project" href="https://eivorchen.github.io/shanxing/">
               <div class="frame"><img src="assets/thumb-shanxing.webp" alt="" width="480" height="240"></div>
@@ -90,6 +120,21 @@
               </div>
             </div>
           </article>
+          <article id="archipelago" class="private">
+            <a class="project" href="#archipelago-info">
+              <div class="frame"><img src="assets/thumb-archipelago.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Steam Replay 2026</h3>
+                <p>A year of games in a single flight.</p>
+              </div>
+              <span class="kind">Visual storytelling</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description" id="archipelago-info">
+              <p>A 90-second aerial journey through an archipelago inspired by 34 games. The islands form one continuous landscape, rendered in 4K at 60 frames per second with an original soundtrack.</p>
+              <span class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Private project</span>
+            </div>
+          </article>
           <article id="he41-vote">
             <a class="project" href="https://github.com/eivorchen/he41-vote">
               <div class="frame"><img src="assets/thumb-he41-vote.webp" alt="" width="480" height="240" loading="lazy"></div>
@@ -105,6 +150,51 @@
               <div class="actions">
                 <a class="link" href="https://github.com/eivorchen/he41-vote">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
               </div>
+            </div>
+          </article>
+          <article id="motion" class="private archive">
+            <a class="project" href="#motion-info">
+              <div class="frame"><img src="assets/thumb-motion.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>KL25Z Motion Shooter</h3>
+                <p>Aim with a handheld microcontroller board.</p>
+              </div>
+              <span class="kind">Embedded game</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description" id="motion-info">
+              <p>A motion-controlled target game built for the KL25Z development board. Players can use buttons, an accelerometer or a gyroscope to control the game.</p>
+              <span class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Private project</span>
+            </div>
+          </article>
+          <article id="vibe" class="private archive">
+            <a class="project" href="#vibe-info">
+              <div class="frame"><img src="assets/thumb-vibe.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>VibeDesign</h3>
+                <p>Explore automation in creative software.</p>
+              </div>
+              <span class="kind">Design tools</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description" id="vibe-info">
+              <p>An exploration of how AI assistants can work with design applications. The project compares workflows in Illustrator, Photoshop and AutoCAD and includes a custom Illustrator panel.</p>
+              <span class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Private project</span>
+            </div>
+          </article>
+          <article id="outcomes" class="private archive">
+            <a class="project" href="#outcomes-info">
+              <div class="frame"><img src="assets/thumb-outcomes.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Project Outcome Audit</h3>
+                <p>Evaluate international development projects.</p>
+              </div>
+              <span class="kind">Global governance</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description" id="outcomes-info">
+              <p>A research tool developed for a global governance course. It focuses on the outcomes of international development projects and the evidence behind assessments of their impact.</p>
+              <span class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Private project</span>
             </div>
           </article>
           <article id="nuclear-culture-quiz" class="archive">
@@ -142,6 +232,21 @@
               </div>
             </div>
           </article>
+          <article id="festival-planning" class="private archive">
+            <a class="project" href="#festival-planning-info">
+              <div class="frame"><img src="assets/thumb-festival-planning.webp" alt="" width="480" height="240" loading="lazy"></div>
+              <div class="summary">
+                <h3>Festival Prize Planning</h3>
+                <p>Connect prize registration with purchasing.</p>
+              </div>
+              <span class="kind">Event planning</span>
+              <svg aria-hidden="true" class="more"><use href="#plus"/></svg>
+            </a>
+            <div class="description" id="festival-planning-info">
+              <p>A planning tool for a nuclear energy festival. It combines prize pickup registration with purchase totals so organizers can see what they need to order.</p>
+              <span class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Private project</span>
+            </div>
+          </article>
           <article id="nuclear-festival-prizes" class="archive">
             <a class="project" href="https://github.com/eivorchen/nuclear-festival-prizes">
               <div class="frame"><img src="assets/thumb-nuclear-festival-prizes.webp" alt="" width="480" height="240" loading="lazy"></div>
@@ -164,8 +269,9 @@
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <div>
-          <p>I&rsquo;m eivorchen. This is where I share the things I make for the web, from a pocket guide for hikers to a game about tracking down a hidden signal.</p>
-          <a href="https://github.com/eivorchen?tab=repositories" class="link">All repositories <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <p>I study Nuclear Engineering and Nuclear Technology at Tsinghua University. My projects range from modeling reactors to building games for embedded systems.</p>
+          <p>Outside engineering, I enjoy photography, rock climbing and mountaineering.</p>
+          <a href="https://github.com/eivorchen?tab=repositories" class="link">Public repositories <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </section>
       <footer>

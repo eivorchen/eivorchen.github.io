@@ -40,7 +40,27 @@ img { display: block; width: 100%; height: auto; }
   content: ""; position: absolute; inset: 0 0 auto; height: 10rem;
   background: linear-gradient(180deg, rgb(10 11 13 / .54), rgb(10 11 13 / .28) 44%, transparent);
 }
-.opening .wrap { display: grid; grid-template-rows: auto 1fr auto; min-height: clamp(23.5rem, 48svh, 33rem); }
+.opening .wrap {
+  display: grid; grid-template-columns: 46% 54%; grid-template-rows: auto 1fr auto;
+  grid-template-areas: 'nav nav' 'intro model' 'jump model';
+  min-height: clamp(29rem, 43vw, 36rem);
+}
+.opening nav { grid-area: nav; }
+.opening .intro { grid-area: intro; }
+.opening .ts-button { grid-area: jump; }
+.reactor {
+  grid-area: model; display: flex; flex-direction: column;
+  margin: 0; padding: .3rem 0 1.65rem; align-items: center; justify-content: center;
+}
+.model { width: 100%; max-width: 34.375rem; aspect-ratio: 55 / 42; position: relative; }
+.model canvas,.model img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.reactor figcaption { display: flex; align-items: center; gap: .25rem; color: #c0c2c4; font-size: .785rem; letter-spacing: .015em; }
+.playback { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
+.playback svg { width: 1.7rem; height: 1.7rem; border: 1px solid #ffffff40; border-radius: 50%; padding: .36rem; }
+.playback:hover svg { border-color: #d5d6d7; }
+.playback .play-triangle,.playback.paused .pause-bars { display: none; }
+.playback.paused .play-triangle { display: block; }
+.planes::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 24%, #13141640 47%, #111214b5 100%); }
 nav, .heading, footer, .paging { display: flex; align-items: center; justify-content: space-between; }
 nav { padding-top: clamp(1.15rem, 3.35vh, 2.35rem); gap: clamp(1.7rem, 3vw, 2.7rem); }
 nav a, .link, #toggle, footer, .paging, .paging button { font-size: .85625rem; font-weight: 470; }
@@ -54,18 +74,20 @@ nav a { color: #eeeeec; text-shadow: 0 1px 3px #0005; }
 .intro { align-self: center; padding-block: 2rem 2.5rem; }
 h1, h3, #detail-name { font-family: var(--serif); font-weight: 400; }
 h1 { font-size: clamp(3.12rem, 4.8vw, 4rem); letter-spacing: -.035em; line-height: 1.12; margin-left: -.032em; }
-.intro p { margin-top: .83rem; color: #bbbcc0; font-size: clamp(.95rem, 1.2vw, 1.025rem); font-weight: 410; }
+.intro p { margin-top: 1rem; color: #c4c6ca; font-size: clamp(.92rem, 1.15vw, 1rem); font-weight: 410; }
+.intro p + p { margin-top: .16rem; color: #adafb4; }
 .ts-button { width: 44px; justify-self: start; margin-bottom: 1.52rem; color: var(--muted); }
 .ts-button svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); transition: transform .25s; stroke-width: 1.15; }
 .link svg { transition: translate .22s; }
 #work { padding-top: clamp(2rem, 4vw, 3.65rem); }
-.heading { margin-bottom: 1rem; }
+.heading { margin-bottom: 1rem; flex-wrap: wrap; column-gap: .7rem; }
 h2 { font-size: 1.03rem; line-height: 1.4; font-weight: 540; letter-spacing: -.01em; }
 #toggle { color: var(--muted); gap: .32rem; }
 #toggle span { font-size: .775rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 #projects { border-bottom: 1px solid var(--line); }
 article { border-top: 1px solid var(--line); }
 .project {
+  width: 100%; text-align: left;
   display: grid;
   grid-template-columns: clamp(9rem, 14.5vw, 12rem) minmax(0, 1fr) minmax(7.5rem, 17%) auto;
   gap: clamp(1.4rem, 3.3vw, 3rem); align-items: center;
@@ -77,6 +99,11 @@ h3 { font-size: clamp(1.28rem, 1.78vw, 1.56rem); letter-spacing: -.024em; line-h
 .summary p, .description p, .info p { color: var(--muted); font-size: .9rem; line-height: 1.62; text-wrap: pretty; }
 .summary p { margin-top: .38rem; }
 .kind { font-size: .815rem; color: var(--faint); }
+.privacy { display: inline-flex; align-items: center; gap: .38rem; color: var(--muted); font-size: .81rem; }
+.privacy svg { width: .91rem; height: .91rem; flex-shrink: 0; }
+.private .kind { display: flex; gap: .35rem; align-items: center; }
+.private .kind svg { width: .83rem; height: .83rem; flex-shrink: 0; }
+.info .privacy,.description .privacy { margin-top: 1.25rem; }
 .more { width: 1.18rem; height: 1.18rem; color: #c2c3c6; stroke-width: 1.25; margin-right: .125rem; transition: transform .25s ease; }
 .description { padding-bottom: 1rem; max-width: 40rem; }
 .actions { display: flex; align-items: center; gap: .2rem 1.5rem; margin-top: .95rem; flex-wrap: wrap; }
@@ -84,6 +111,8 @@ h3 { font-size: clamp(1.28rem, 1.78vw, 1.56rem); letter-spacing: -.024em; line-h
 #about { display: grid; align-items: baseline; grid-template-columns: clamp(9rem, 14.5vw, 12rem) 1fr; gap: clamp(1.4rem, 3.3vw, 3rem); padding: clamp(3.4rem, 7vw, 6.8rem) 0; }
 #about p { font: 400 clamp(1.35rem, 2.14vw, 1.85rem)/1.47 var(--serif); letter-spacing: -.018em; color: #c8c8c7; max-width: 43ch; text-wrap: pretty; }
 #about .link { margin-top: 1.15rem; }
+#about p + p { margin-top: 1rem; }
+#about > div { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 footer { color: var(--faint); font-size: .8rem; padding: 1rem 0 1.3rem; border-top: 1px solid var(--line); }
 footer a { color: var(--muted); }
 footer svg { transform: rotate(-90deg); }
@@ -119,21 +148,31 @@ dialog::backdrop { background: #030407c9; backdrop-filter: blur(7px); }
 @media (max-width: 840px) {
   :root { --space: 6vw; }
   .project { grid-template-columns: 8.8rem 1fr auto; }
-  .kind { display: none; }
+  .kind, .private .kind { display: none; }
   .planes { background-size: auto 100%; background-position: 40% 50%; }
   #about { grid-template-columns: 8.8rem 1fr; }
 }
+@media (min-width: 761px) and (max-width: 970px) {
+  .intro p { max-width: 30ch; text-wrap: balance; }
+  .model { width: 111%; }
+  .opening .wrap { min-height: 27rem; }
+}
+@media (max-width: 760px) {
+  .opening .wrap { grid-template-areas: 'nav' 'intro' 'model'; grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .opening .ts-button { display: none; }
+  .opening .intro { padding: 2.15rem 0 1.25rem; text-align: center; }
+  .reactor { padding: .2rem 0 1.1rem; }
+  .model { width: min(100%, 26.75rem); }
+  .reactor figcaption { font-size: .75rem; }
+  .opening .planes { background-size: auto 100%; background-position: 58% center; }
+  .planes::after { background: linear-gradient(125deg, #10111321, #101113aa); }
+}
 @media (max-width: 650px) {
   :root { --space: max(1.22rem, 5.8vw); }
-  .opening .wrap { min-height: clamp(21rem, 45svh, 26rem); }
   nav { gap: 1.4rem; padding-top: 1rem; }
   .brand svg { width: 1.72rem; }
-  .planes { background-size: 150% 100%; background-position: 45% center; }
-  .planes::after { content: ""; display: block; height: 100%; background: linear-gradient(100deg, #11121469 0%, #1112141f 65%, transparent 85%); }
-  .intro { padding-block: 2.4rem 2rem; }
   h1 { font-size: clamp(2.7rem, 10.8vw, 3.2rem); }
-  .intro p { font-size: .925rem; max-width: 24ch; margin-top: .72rem; text-wrap: balance; }
-  .ts-button { margin-bottom: 1.05rem; }
+  .intro p { font-size: .87rem; margin-top: .72rem; text-wrap: balance; }
   #work { padding-top: 1.4rem; }
   h2 { font-size: .96rem; }
   .heading { margin-bottom: .54rem; }
@@ -149,6 +188,21 @@ dialog::backdrop { background: #030407c9; backdrop-filter: blur(7px); }
   .project { grid-template-columns: 24vw minmax(0, 1fr) .8rem; gap: .65rem; }
   .frame img { aspect-ratio: 1.05; }
   nav { gap: 1.15rem; }
+}
+@media (max-width: 18em) {
+  :root { --space: 6vw; }
+  nav { flex-wrap: wrap; gap: .25rem .75rem; justify-content: start; }
+  .brand { width: 100%; }
+  h1 { font-size: min(18vw,2.6rem); }
+  .project { grid-template-columns: 1fr auto; gap: .6rem; }
+  .frame { grid-column: 1 / -1; }
+  .frame img { aspect-ratio: 2; }
+  h3, .intro, .caption, .heading { overflow-wrap: anywhere; }
+  .heading { flex-direction: column; align-items: start; gap: .2rem; }
+  .paging button span { display: none; }
+  .reactor figcaption { text-wrap: balance; }
+  .playback { flex: none; }
+  .playback svg { width: 36px; height: 36px; padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

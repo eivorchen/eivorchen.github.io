@@ -137,6 +137,110 @@ async function plate(name,shape){
   const {data,info}=await base.composite([{input:Buffer.from(svg)}]).removeAlpha().raw().toBuffer({resolveWithObject:true});
   await save(image(1200,600,(x,y,k,j)=>data[info.channels*(k+1200*j)]*(.46+.54*gauss((x-.5)/.65,(y-.46)/.87))+grit(12)),name,91);
 }
+function coupled(){
+  const group=[];
+  for(let i=0;i<69;i++){
+    const s=i/68;
+    let r=38+s*192;
+    const points=[];
+    for(let k=0;k<=240;k++){
+      const t=k*PI/120, x=r*cos(t), y=r*sin(t);
+      const z=53*cos(s*4.4+2*t)*sin(s*PI)*sin(t);
+      points.push(f(x+381+z)+','+f(300+y+.28*z));
+    }
+    group.push(path(points.join(' '),.32+.52*pow(sin(s*PI*2),2),1.6));
+  }
+  return group.join('')+'<g transform="translate(1200 600) rotate(180)">'+group.join('')+'</g>';
+}
+
+async function islands(){
+  const scene = [
+    [.22,.68,.175,.16,.14], [.47,.48,.24,.18,.21],
+    [.69,.5,.11,.102,.106], [.91,.35,.17,.11,.112], [.09,.31,.14,.083,.064],
+    [.86,.83,.22,.23,.24], [.55,.84,.076,.062,.052], [.35,.26,.07,.055,.04]
+  ];
+  function mountain(x,y){
+    let land=-1;
+    for(const [a,b,w,h,e] of scene){
+      const z=1-Math.hypot((x-a)/w,(y-b)/h);
+      land=max(land,z*e);
+    }
+    return land + .02*noise(x*35+y*4) + .011*noise(y*62-x*50)+.008*noise(x*102-y*43)
+      +.003*noise(y*156+x*80)+.002*noise(x*311-y*283);
+  }
+  const w=1200,h=600;
+  const pixels=new Float32Array(w*h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const x=i/w,y=j/h;
+    const wave=noise(y*350+x*6)*.4+noise(y*500+x*33)*.26+noise(y*600+x*102)*.45;
+    pixels[j*w+i]=25+(96+32*wave)*gauss((x-.43)/.33,y*1.42)+wave*12+noise(58*y)*1.2;
+  }
+  for(let j=110;j<790;j++)for(let i=0;i<w;i++){
+    const x=i/w,y=j/h, height=mountain(x,y);
+    if(height<=0)continue;
+    const top=Math.round(j-height*h), dy=mountain(x,y-.003)-height, dx=mountain(x-.002,y)-height;
+    const slope=sat(.15-(dx+dy*.08)*130);
+    for(let k=top;k<min(top+5,h);k++){
+      pixels[k*w+i]=17+65*gauss(y*3)+slope*(24+660*height)+59*exp(-height*420);
+    }
+  }
+  await save(image(w,h,(x,y,k,j)=>pixels[j*w+k]+grit(9)),'archipelago',88);
+}
+
+function processor(){
+  let out='<g transform="translate(600 300) rotate(-24)">';
+  for(let i=0;i<4;i++){
+    out+='<g transform="rotate('+90*i+')">';
+    for(let k=-14;k<15;k++){
+      const x=k*10, len=222+random()*255, d=x*1.6;
+      out+=path(x+',153 v29',.83,3.1);
+      out+=path(x+',182 v'+f(46-Math.abs(k)*2)+'l'+f(d)+' '+f(abs(d))+'v'+f(len),.49,1.35);
+      if(k%3===0) out+='<circle cx="'+f(x+d)+'" cy="'+f(228-Math.abs(k)*2+abs(d))+'" r="4" fill="#ddd"/>';
+    }
+    out+='</g>';
+  }
+  out+='<rect x="-150" y="-150" width="300" height="300" fill="#18191a" stroke="#ddd" rx="6" stroke-width="2"/>';
+  for(let r=18;r<139;r+=7)out+='<circle r="'+r+'" stroke="#ddd" stroke-width="1.5" opacity=".72" fill="none"/>';
+  return out+'<circle r="8" fill="#fff"/></g>';
+}
+
+function penTool(){
+  let out='';
+  for(let i=0;i<66;i++) {
+    let n=i/65;
+    out+=path('122 412C'+f(298+n*290)+' '+f(-246+n*302)+' '+f(825-n*272)+' '+f(816-n*351)+' 1078 188',.21+.65*n,1.45);
+  }
+  out+=path('122 412L410 83M1078 188 777 503',.86,2);
+  for(const [x,y] of [[122,412],[1078,188],[410,83],[777,503]])
+    out+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="#151618" stroke="white" stroke-width="3"/>';
+  return out;
+}
+function terrain(){
+  let out='';
+  for(let n=0;n<45;n++){
+    const j=n/44;
+    const pts=[];
+    for(let i=0;i<=100;i++){
+      const t=i/100;
+      const h=.5+.65*gauss((t-.29-.08*j)*7,(j-.31)*2.4)+gauss((t-.67)*6,(j-.62)*1.8)+.05*cos(t*28);
+      pts.push(f(26+t*895+j*232)+','+f(330+210*j-h*185-55*t));
+    }
+    out+=path(pts.join(' '),.27+.68*j,1.9);
+  }
+  return out;
+}
+function tokens(){
+  let out='';
+  for(let j=0;j<4;j++){
+    const cx=[212,457,705,945][j], h=[8,14,10,6][j];
+    for(let k=0;k<h;k++){
+      const y=478-k*23;
+      out+='<ellipse cx="'+cx+'" cy="'+y+'" rx="129" ry="51" stroke="#aaa" stroke-width="1.8" fill="#1c1d20"/>';
+      if(k===h-1) for(let r=120;r>4;r-=9)out+='<ellipse cx="'+cx+'" cy="'+y+'" rx="'+r+'" ry="'+f(r*.398)+'" stroke="#ccc" fill="none" stroke-width="1.4"/>';
+    }
+  }
+  return out;
+}
 (async()=>{
   await graphite();
   await summits();
@@ -145,4 +249,10 @@ async function plate(name,shape){
   await plate('nuclear-culture-quiz',orbit());
   await plate('he41-collection',sheets());
   await plate('nuclear-festival-prizes',folds());
+  await plate('ehtr',coupled());
+  await islands();
+  await plate('motion',processor());
+  await plate('vibe',penTool());
+  await plate('outcomes',terrain());
+  await plate('festival-planning',tokens());
 })().catch(e=>{console.error(e);process.exitCode=1});
